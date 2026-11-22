@@ -27,12 +27,12 @@ referencias:
 > `main` dispara neste repositório é a publicação das imagens
 > (`.github/workflows/publish-image.yml`), não um deploy de aplicação. O que vale hoje para
 > produção está em [`docs/runbooks/deploy.md`](../runbooks/deploy.md) e na seção "Packaging e
-> distribuição" do [`CLAUDE.md`](../../CLAUDE.md), com a lei completa em
+> distribuição" do [`CLAUDE.md`](../../crm/CLAUDE.md), com a lei completa em
 > [`docs/doctrine/packaging.md`](../doctrine/packaging.md). Leia como registro daquela fase toda
 > seção de infraestrutura abaixo que não disser, no próprio texto, o que vale hoje — várias já
 > foram trazidas para o presente e dizem isso onde estão. Uma ressalva é de escolha, não de
 > hospedagem: o provedor de modelos do §5.4 (Vercel AI Gateway) segue na Stack canônica do
-> [`CLAUDE.md`](../../CLAUDE.md) — ele serve a IA, não hospeda o CRM.
+> [`CLAUDE.md`](../../crm/CLAUDE.md) — ele serve a IA, não hospeda o CRM.
 
 ---
 
@@ -927,7 +927,7 @@ gh api repos/<owner>/<repo>/branches/main/protection --jq '.required_status_chec
 
 ### 8.2 Preview deployments
 
-Não existem neste repositório: não há URL de preview por commit, nem branch Supabase por PR, nem comentário automático com o link. Um PR é validado pelos checks do CI e pelo ambiente local — a receita de ambiente fresco está no [`CLAUDE.md`](../../CLAUDE.md), na doutrina de QA Visual. (Um fork que ligue o próprio projeto de hospedagem volta a ter preview; isso é configuração dele, não deste repositório.)
+Não existem neste repositório: não há URL de preview por commit, nem branch Supabase por PR, nem comentário automático com o link. Um PR é validado pelos checks do CI e pelo ambiente local — a receita de ambiente fresco está no [`CLAUDE.md`](../../crm/CLAUDE.md), na doutrina de QA Visual. (Um fork que ligue o próprio projeto de hospedagem volta a ter preview; isso é configuração dele, não deste repositório.)
 
 ### 8.3 Atualização e rollback
 

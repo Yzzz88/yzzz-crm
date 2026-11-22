@@ -1,5 +1,7 @@
 # Guia de Setup — pi-native-crm
 
+Execute os comandos deste guia a partir de `crm/` (`cd crm` após clonar o repositório).
+
 > **Pra quem é este doc?** Você acabou de clonar o repo, copiou `.env.example` pra `.env.local`, abriu o arquivo e bateu o desespero: "o que é cada uma dessas chaves e onde eu pego?". Este guia resolve isso. Sem pular etapas, sem assumir que você já configurou nada antes.
 >
 > **Tempo estimado:** 60–90 minutos pra preencher tudo do zero. Você pode fazer em partes — o app sobe com algumas chaves vazias (veja [Ordem recomendada](#ordem-recomendada)).
@@ -578,8 +580,8 @@ Com tudo verde no `/api/v1/health`:
 
 1. Crie usuários de teste rodando `pnpm tsx scripts/seed-e2e-credentials.ts` — gera `.e2e-creds.json` com admin/manager/agent.
 2. Leia [`README.md`](../README.md) pra fluxo de criar sessão WAHA + escanear QR.
-3. Leia [`CLAUDE.md`](../CLAUDE.md) pra convenções do projeto.
-4. Veja [`tasks/todo.md`](../tasks/todo.md) pra entender o backlog atual.
+3. Leia [`CLAUDE.md`](../crm/CLAUDE.md) pra convenções do projeto.
+4. Veja [`tasks/todo.md`](../crm/tasks/todo.md) pra entender o backlog atual.
 
 Bem-vindo ao pi-native-crm. 🛠️
 

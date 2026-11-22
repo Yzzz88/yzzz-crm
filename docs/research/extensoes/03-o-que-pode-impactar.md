@@ -24,7 +24,7 @@ O catálogo compartilhado atende descoberta, distribuição e reputação. O fun
 
 ## UI e execução: fronteiras que não podem ser confundidas
 
-**CONFIRMADO:** [next.config.ts](../../../next.config.ts) usa `standalone` no self-host; o [Dockerfile](../../../Dockerfile) copia o resultado compilado e os assets. O arquivo de configuração registra falhas reais de dependências nativas que o rastreamento não incluiu. A documentação do Next confirma a seleção de arquivos durante o build. [Next: output](https://nextjs.org/docs/app/api-reference/config/next-config-js/output).
+**CONFIRMADO:** [next.config.ts](../../../crm/next.config.ts) usa `standalone` no self-host; o [Dockerfile](../../../crm/Dockerfile) copia o resultado compilado e os assets. O arquivo de configuração registra falhas reais de dependências nativas que o rastreamento não incluiu. A documentação do Next confirma a seleção de arquivos durante o build. [Next: output](https://nextjs.org/docs/app/api-reference/config/next-config-js/output).
 
 O Next atual também documenta `turbopackIgnore`/`webpackIgnore` para imports em runtime e `turbopackOptional` para módulos ausentes no build. Portanto, afirmar que import dinâmico é impossível seria incorreto. **INFERIDO:** isso não entrega automaticamente novas rotas, Server Actions ou integração de componentes RSC/React no shell compilado; também não isola código. Os guias locais de `node_modules/next/dist/docs/` foram consultados no checkout principal, porque este worktree não tem dependências instaladas. [Next: lazy loading](https://nextjs.org/docs/app/guides/lazy-loading).
 
@@ -52,7 +52,7 @@ Comunicação ocorre por capacidades públicas, com identificadores sob namespac
 
 ## Dados e rollback: conflito real com o modelo atual
 
-**CONFIRMADO:** [CLAUDE.md](../../../CLAUDE.md) exige migration, apêndice idempotente no baseline e MANIFEST juntos. [agent.sh](../../../hostgator-setup-kit/agent.sh) restaura imagens anteriores de app/worker/scheduler quando disponíveis; não restaura o banco. Desativar uma extensão não torna seus registros descartáveis.
+**CONFIRMADO:** [CLAUDE.md](../../../crm/CLAUDE.md) exige migration, apêndice idempotente no baseline e MANIFEST juntos. [agent.sh](../../../crm/hostgator-setup-kit/agent.sh) restaura imagens anteriores de app/worker/scheduler quando disponíveis; não restaura o banco. Desativar uma extensão não torna seus registros descartáveis.
 
 Há duas opções distintas. Manter schema oficial no baseline preserva o instalador atual, mas todos os bancos recebem essas estruturas e sua evolução continua vinculada ao CRM. Instalar schema específico somente com o pacote exige runner, inventário, recuperação e backup próprios, além de revisão explícita da doutrina atual. **Não existe dispensa automática porque chamamos a mudança de “plugin”.**
 
@@ -76,7 +76,7 @@ Reinício local precisa usar artefatos presentes, sem pull obrigatório. A [dout
 
 ## Custo de VPS e custo de manter a comunidade
 
-**CONFIRMADO:** [docker-compose.prod.yml](../../../docker-compose.prod.yml) fixa limites de memória em serviços atuais; [.github/workflows/publish-image.yml](../../../.github/workflows/publish-image.yml) publica `linux/amd64`. Esses limites e os picos comentados são contexto existente, não orçamento medido para extensões. Docker não limita automaticamente o consumo de CPU por contêiner. [Docker: recursos](https://docs.docker.com/engine/containers/resource_constraints/).
+**CONFIRMADO:** [docker-compose.prod.yml](../../../crm/docker-compose.prod.yml) fixa limites de memória em serviços atuais; [.github/workflows/publish-image.yml](../../../.github/workflows/publish-image.yml) publica `linux/amd64`. Esses limites e os picos comentados são contexto existente, não orçamento medido para extensões. Docker não limita automaticamente o consumo de CPU por contêiner. [Docker: recursos](https://docs.docker.com/engine/containers/resource_constraints/).
 
 **PROPOSTO:** medir CPU, memória residente/pico, disco, conexões e latência no host suportado, com carga concorrente do CRM e falhas provocadas. Incluir download, descompressão, migração, compilação WASM, execução e atualização; memória virtual reservada não equivale a RAM residente. Não prometer número de extensões nem requisito de RAM antes desse ensaio.
 

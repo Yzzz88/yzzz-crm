@@ -39,6 +39,9 @@ jobs:
   vigia:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: crm
     steps:
       # `fetch-depth: 0` não é preciso: o script lê a ÁRVORE de origin/main, não
       # o histórico.

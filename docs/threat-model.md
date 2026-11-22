@@ -10,7 +10,7 @@ audited_against: origin/main @ 789dfa6 (v1.0.0, 2026-07-27)
 
 # Threat model — pi-native-crm self-host
 
-Complementa [`SECURITY.md`](../SECURITY.md), que é política de *reporte*. Este documento é
+Complementa [`SECURITY.md`](../.github/SECURITY.md), que é política de *reporte*. Este documento é
 o inventário da **superfície de ataque real**: o que fica exposto quando alguém sobe o
 pi-native-crm numa VPS com IP público.
 

@@ -48,6 +48,9 @@ jobs:
       NODE_OPTIONS: --max-old-space-size=4096
       VERIFY_CRM_EVIDENCE_ROOT: /tmp/verify-crm-evidence
       VERIFY_CRM_ARTIFACT_ROOT: /tmp/verify-crm-artifacts
+    defaults:
+      run:
+        working-directory: crm
     steps:
       - uses: actions/checkout@v7
 

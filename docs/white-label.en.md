@@ -191,7 +191,7 @@ Every installation ships the scripts in `hostgator-setup-kit/`:
 
 **4 GB of RAM recommended** (the stack comes up with 2 GB, but runs at the limit — WAHA uses ~150 MB per WhatsApp session), ports 80 and 443, Docker Compose v2 and a domain with an A record pointing to the IP. The VPS compiles nothing — it downloads a ready-made image. The HTTPS certificate is issued automatically on first access.
 
-Full installation guide: [`hostgator-setup-kit/README.md`](../hostgator-setup-kit/README.md).
+Full installation guide: [`hostgator-setup-kit/README.md`](../crm/hostgator-setup-kit/README.md).
 
 ---
 

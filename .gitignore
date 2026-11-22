@@ -170,11 +170,17 @@ __pycache__/
 # Local workspace output, scratch files and private installation material.
 # Keep reviewed evidence/, authored examples/ and deployment YAML versioned.
 /output/
+/crm/output/
 /tmp/
+/crm/tmp/
 /scratchpad/
+/crm/scratchpad/
 /.local/
+/crm/.local/
 /secrets/
+/crm/secrets/
 /credentials/
+/crm/credentials/
 .e2e-*.json
 *.har
 *.trace.zip
@@ -183,11 +189,18 @@ __pycache__/
 *.pfx
 *.private.key
 /docker-compose.override.yaml
+/crm/docker-compose.override.yaml
 /docker-compose.local.yml
+/crm/docker-compose.local.yml
 /docker-compose.local.yaml
+/crm/docker-compose.local.yaml
 /compose.override.yml
+/crm/compose.override.yml
 /compose.override.yaml
+/crm/compose.override.yaml
 
 # Session notes belong in docs/handoffs/, not the repository root.
 /HANDOFF*.md
+/crm/HANDOFF*.md
 /RELATORIO-*.md
+/crm/RELATORIO-*.md

@@ -94,7 +94,7 @@ jobs:
       - uses: actions/checkout@v7
         if: github.event_name == 'pull_request'
         with:
-          sparse-checkout: scripts/pr-mexe-na-imagem.sh
+          sparse-checkout: crm/scripts/pr-mexe-na-imagem.sh
           sparse-checkout-cone-mode: false
 
       # `sim` constrói; `nao` pula os builds e o `imagens-ok` aceita o pulo.
@@ -114,14 +114,14 @@ jobs:
           fi
           # A API devolve no máximo 3000 arquivos; com 3000 ou mais a lista pode
           # estar cortada, e lista cortada não prova ausência — constrói.
-          if ! arquivos=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR}/files" --jq '.[].filename'); then
+          if ! arquivos=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR}/files" --jq '.[].filename | ltrimstr("crm/")'); then
             echo "imagem=sim" >> "$GITHUB_OUTPUT"; echo "::warning::não consegui listar os arquivos do PR — constrói"; exit 0
           fi
           n=$(printf '%s\n' "$arquivos" | grep -c . || true)
           if [ "$n" -ge 3000 ]; then
             resposta=sim
           else
-            resposta=$(printf '%s\n' "$arquivos" | bash scripts/pr-mexe-na-imagem.sh) || resposta=sim
+            resposta=$(printf '%s\n' "$arquivos" | bash crm/scripts/pr-mexe-na-imagem.sh) || resposta=sim
           fi
           [ "$resposta" = "nao" ] || resposta=sim
           echo "imagem=${resposta}" >> "$GITHUB_OUTPUT"
@@ -188,6 +188,9 @@ jobs:
             dockerfile: Dockerfile.voice-agent
             title: Pi Native CRM voice agent
 
+    defaults:
+      run:
+        working-directory: crm
     steps:
       - uses: actions/checkout@v7
 
@@ -257,8 +260,8 @@ jobs:
       - name: Build e push (imagem genérica — sem segredos)
         uses: docker/build-push-action@v7
         with:
-          context: .
-          file: ${{ matrix.dockerfile }}
+          context: ./crm
+          file: crm/${{ matrix.dockerfile }}
           # linux/amd64: o VPS HostGator e a imagem do WAHA são amd64.
           platforms: linux/amd64
           # PR de fork não tem permissão de escrita no GHCR, e publicar imagem
@@ -304,6 +307,9 @@ jobs:
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: crm
     steps:
       - uses: actions/checkout@v7
 
@@ -313,8 +319,8 @@ jobs:
       - name: Build local da imagem do app (sem push)
         uses: docker/build-push-action@v7
         with:
-          context: .
-          file: Dockerfile
+          context: ./crm
+          file: crm/Dockerfile
           platforms: linux/amd64
           push: false
           load: true
@@ -524,6 +530,9 @@ jobs:
     # passa por PR. Mesma razão do `permissions:` dos outros jobs.
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: crm
     steps:
       - uses: actions/checkout@v7
 
@@ -533,8 +542,8 @@ jobs:
       - name: Build local da imagem do worker (sem push)
         uses: docker/build-push-action@v7
         with:
-          context: .
-          file: Dockerfile.worker
+          context: ./crm
+          file: crm/Dockerfile.worker
           platforms: linux/amd64
           push: false
           load: true
@@ -551,8 +560,8 @@ jobs:
       - name: Build local da imagem do scheduler (sem push)
         uses: docker/build-push-action@v7
         with:
-          context: .
-          file: Dockerfile.scheduler
+          context: ./crm
+          file: crm/Dockerfile.scheduler
           platforms: linux/amd64
           push: false
           load: true
@@ -571,8 +580,8 @@ jobs:
       - name: Build local da imagem do agente de voz (sem push)
         uses: docker/build-push-action@v7
         with:
-          context: .
-          file: Dockerfile.voice-agent
+          context: ./crm
+          file: crm/Dockerfile.voice-agent
           platforms: linux/amd64
           push: false
           load: true

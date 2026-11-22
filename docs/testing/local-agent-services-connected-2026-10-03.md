@@ -63,7 +63,7 @@ Agent 把外联同意/审批缺失也列为缺失材料，故终态仍为 `parti
 
 Docker VM 保持 4GB，没有清空 Supabase 或增加虚拟机内存。观测时新增服务约 2.52GB、VM available 367MB，当前四个目标进程均 `OOMKilled=false`。内存余量很小，不适合同时执行重型构建与大量并发任务；可暂停可观测性栈再恢复专用投递。
 
-部署/重启说明见[本地服务运行手册](../../infra/local-agent-services/README.md)。凭据、私有 env、数据库卷和隐藏推理未提交。
+部署/重启说明见[本地服务运行手册](../../crm/infra/local-agent-services/README.md)。凭据、私有 env、数据库卷和隐藏推理未提交。
 
 ## 代码验证结果
 

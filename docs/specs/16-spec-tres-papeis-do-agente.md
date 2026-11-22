@@ -18,7 +18,7 @@ tem saída por prompt. O ciclo é conhecido e reprodutível:
 
 **Isso deixou de ser hipótese em 2026-08-05.** 18 turnos com `gpt-5.6-terra`, um por corrida,
 gate desarmado (vazamento cru), relatório em
-[`evidence/ia-360-w4/medicao-vazamento/RELATORIO.md`](../../evidence/ia-360-w4/medicao-vazamento/RELATORIO.md):
+[`evidence/ia-360-w4/medicao-vazamento/RELATORIO.md`](../../crm/evidence/ia-360-w4/medicao-vazamento/RELATORIO.md):
 
 | prompt | turnos | com vazamento | taxa |
 |---|---:|---:|---:|

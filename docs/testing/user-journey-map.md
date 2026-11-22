@@ -2823,7 +2823,7 @@ banco fresco estilo VPS (`supabase/baseline.sql` + `bootstrap-owner` + seeds), b
 produção e **sem chave de IA** — o dublê `INTERNAL_AGENT_RUN_STUB`, que é como o CI roda.
 
 As capturas e o que cada uma mostra estão em
-[`evidence/casos-vivos/README.md`](../../evidence/casos-vivos/README.md). Aqui fica o estado
+[`evidence/casos-vivos/README.md`](../../crm/evidence/casos-vivos/README.md). Aqui fica o estado
 de cada caso.
 
 ### J28 — Conversar com a IA que abriu o caso `[P0]`

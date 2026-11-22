@@ -31,14 +31,14 @@ de menor precedência e registre.
 | Doc | Para quê |
 |---|---|
 | [`README.md`](../README.md) | 当前项目定位、状态与本地开发（仅简体中文） |
-| [`VISION.md`](../VISION.md) | Posicionamento, por que self-host, para quem |
-| [`ARCHITECTURE.md`](../ARCHITECTURE.md) | Arquitetura em 1 página |
-| [`AGENTS.md`](../AGENTS.md) | Contrato para agentes de código (qualquer ferramenta) |
-| [`CLAUDE.md`](../CLAUDE.md) | **Doutrina não-negociável.** Convenções, anti-patterns, Definition of Done |
-| [`CONTRIBUTING.md`](../CONTRIBUTING.md) | Como contribuir |
-| [`CHANGELOG.md`](../CHANGELOG.md) | Mudanças por versão (SemVer). **Quem roda VPS lê antes de `update.sh`** — mudança que exige ação manual aparece sob "⚠️ Requer atenção" |
+| [`VISION.md`](../crm/VISION.md) | Posicionamento, por que self-host, para quem |
+| [`ARCHITECTURE.md`](../crm/ARCHITECTURE.md) | Arquitetura em 1 página |
+| [`AGENTS.md`](../crm/AGENTS.md) | Contrato para agentes de código (qualquer ferramenta) |
+| [`CLAUDE.md`](../crm/CLAUDE.md) | **Doutrina não-negociável.** Convenções, anti-patterns, Definition of Done |
+| [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md) | Como contribuir |
+| [`CHANGELOG.md`](../crm/CHANGELOG.md) | Mudanças por versão (SemVer). **Quem roda VPS lê antes de `update.sh`** — mudança que exige ação manual aparece sob "⚠️ Requer atenção" |
 | [`docs/current-state.md`](current-state.md) | **O que está pronto, incompleto e quebrado hoje** |
-| [`.agents/skills/`](../.agents/skills/pi-native-instalar/SKILL.md) | **Guias do assistente** — instalar, montar cliente por nicho, métricas, prompt, contribuir. Skills lidas por Claude Code, Codex, Cursor, OpenCode e Antigravity (não confundir com as *Skills* do agente de IA, na tela IA › Skills) |
+| [`.agents/skills/`](../crm/.agents/skills/pi-native-instalar/SKILL.md) | **Guias do assistente** — instalar, montar cliente por nicho, métricas, prompt, contribuir. Skills lidas por Claude Code, Codex, Cursor, OpenCode e Antigravity (não confundir com as *Skills* do agente de IA, na tela IA › Skills) |
 
 ## 2. Produto e intenção
 
@@ -135,7 +135,7 @@ acessibilidade).
 | [`runbooks/waha-hostgator.md`](runbooks/waha-hostgator.md) | Runbook do WAHA em produção |
 | [`runbooks/cloudpanel.md`](runbooks/cloudpanel.md) | **VPS que já tem CloudPanel/Nginx nas portas 80/443** — o modo proxy externo do kit, o endereço fixo para o Nginx do host e o 403 do webhook global |
 | [`runbooks/ai-credentials-rotation.md`](runbooks/ai-credentials-rotation.md) | Rotação de credenciais de IA |
-| [`../SECURITY.md`](../SECURITY.md) | Política de reporte de vulnerabilidade |
+| [`../SECURITY.md`](../.github/SECURITY.md) | Política de reporte de vulnerabilidade |
 
 ## 7. Testes e QA
 
@@ -146,7 +146,7 @@ acessibilidade).
 | [`harness-audit.md`](harness-audit.md) | **Auditoria do harness** — 20 itens + nível de maturidade |
 | [`audits/2026-08-14-afirmacoes-de-estado.md`](audits/2026-08-14-afirmacoes-de-estado.md) | **393 afirmações de estado medidas contra a fonte**, cada uma com o comando que a responde. É o retrato datado que sustenta as correções de doutrina desta data — releia a data antes de citar qualquer número dele |
 | [`audits/2026-08-14-alinhamento-stable-v1.3.0.md`](audits/2026-08-14-alinhamento-stable-v1.3.0.md) | O que a tag `v1.3.0` — que é o kit que roda na VPS, e não a `main` — de fato contém |
-| [`../tests/e2e/README.md`](../tests/e2e/README.md) | Como rodar os E2E |
+| [`../tests/e2e/README.md`](../crm/tests/e2e/README.md) | Como rodar os E2E |
 
 ## 8. Execução — planos, épicos, handoffs
 
@@ -160,9 +160,9 @@ Documentação de *processo*. Alta rotatividade; trate como estado, não como co
 - [`stories/`](stories/) — épicos e stories (`epics/MASTER.md` = plano por epic/wave)
 - [`superpowers/`](superpowers/) — `plans/` e `specs/` datados por onda, mais `handoffs/`
 - [`growth/`](growth/) — material de crescimento · [`brand/`](brand/) — marca · [`white-label.md`](white-label.md) — instalação com marca própria, também em [en](white-label.en.md) e [es](white-label.es.md) (traduções seladas pelo hash do original; ver `scripts/selar-traducao.ts`)
-- [`../plan/`](../plan/) — backlog do gov-loop (`features.json` 31/31, `phases.md`, `progress.md`)
-- [`../loop/`](../loop/) — máquina do gov-loop (`LOOP.md`, `CHECKPOINT.md`, `checkpoints/G1..G6-report.md` + `.approved`)
-- [`../tasks/todo.md`](../tasks/todo.md) — workflow de construção original (Fase 0 → PRD → specs)
+- [`../plan/`](../crm/plan/) — backlog do gov-loop (`features.json` 31/31, `phases.md`, `progress.md`)
+- [`../loop/`](../crm/loop/) — máquina do gov-loop (`LOOP.md`, `CHECKPOINT.md`, `checkpoints/G1..G6-report.md` + `.approved`)
+- [`../tasks/todo.md`](../crm/tasks/todo.md) — workflow de construção original (Fase 0 → PRD → specs)
 
 ## 9. Grafo de conhecimento
 

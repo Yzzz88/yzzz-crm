@@ -6,6 +6,8 @@
 
 让 Agent 读取客户与商机，消费知识和记忆，调用工具推进业务；让人看清它做了什么、依据什么，以及 CRM 发生了哪些变化。
 
+[应用源码](crm/) · [文档](docs/) · [演示示例](examples/)
+
 [架构说明](docs/architecture/README.md) · [服务接入](docs/integrations/agent-services.md) · [开发配置](docs/SETUP.md) · [验证记录](docs/testing/system-acceptance-fixes-2026-10-03.md)
 
 > CRM 保存业务事实，Pi 驱动 Agent 行动，Harness 管理执行边界。
@@ -112,8 +114,8 @@ CRM 产品层通过自有接口调用运行内核；Pi 类型封装在适配层�
 准备 Node.js 22+、pnpm，以及开发用 Supabase 和 Redis 配置。
 
 ```bash
-git clone https://github.com/helsome/AiNativeCrm.git
-cd AiNativeCrm
+git clone https://github.com/Yzzz88/yzzz-crm.git
+cd yzzz-crm/crm
 pnpm install --frozen-lockfile
 
 # 仅在配置文件不存在时创建，保留已有配置
@@ -138,7 +140,7 @@ pnpm dev:crons
 
 打开 [本地工作台](http://localhost:3000/app/ai/workbench)，登录后在组织模型配置页绑定真实模型凭据，选择内置 Agent、CRM 对象和任务开始运行。
 
-Mem0、WeKnora 与 Langfuse 的本地服务部署和组织绑定，见 [本地服务指南](infra/local-agent-services/README.md)与[接入契约](docs/integrations/agent-services.md)。
+Mem0、WeKnora 与 Langfuse 的本地服务部署和组织绑定，见 [本地服务指南](crm/infra/local-agent-services/README.md)与[接入契约](docs/integrations/agent-services.md)。
 
 ### 演示与真实运行回放
 
@@ -200,7 +202,7 @@ node scripts/serve-agent-demo.mjs
 - [商机 Mission 与执行状态](docs/architecture/mission-state.md)
 - [飞书内部协作接口](docs/architecture/internal-collaboration-feishu.md)
 - [Memory、Wiki 与 Langfuse 接入](docs/integrations/agent-services.md)
-- [本地服务启动与联调](infra/local-agent-services/README.md)
-- [专项 E2E 测试入口](tests/e2e/configs/README.md)
+- [本地服务启动与联调](crm/infra/local-agent-services/README.md)
+- [专项 E2E 测试入口](crm/tests/e2e/configs/README.md)
 
-内部开发先阅读 [AGENTS.md](AGENTS.md)与[CLAUDE.md](CLAUDE.md)。本项目包含继承代码，遵循 [MIT 许可及原版权声明](LICENSE)。
+内部开发先阅读 [AGENTS.md](crm/AGENTS.md)与[CLAUDE.md](crm/CLAUDE.md)。本项目包含继承代码，遵循 [MIT 许可及原版权声明](LICENSE)。

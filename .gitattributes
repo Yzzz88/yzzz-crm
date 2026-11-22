@@ -7,7 +7,7 @@
 
 # `union` = fica com os dois lados, sem marcador. Para uma tabela de registro,
 # é a resolução que um humano faria à mão em 100% dos casos.
-supabase/migrations/MANIFEST.md merge=union
+crm/supabase/migrations/MANIFEST.md merge=union
 
 # ─── E por que `supabase/baseline.sql` NÃO está aqui ────────────────────────
 #

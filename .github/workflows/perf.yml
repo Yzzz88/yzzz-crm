@@ -24,6 +24,9 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}-build-and-size-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    defaults:
+      run:
+        working-directory: crm
     steps:
       - uses: actions/checkout@v7
 

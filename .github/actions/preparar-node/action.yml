@@ -64,6 +64,7 @@ runs:
   steps:
     - name: Versão do pnpm fixada em package.json
       id: pino
+      working-directory: crm
       shell: bash
       run: |
         set -euo pipefail
@@ -81,6 +82,8 @@ runs:
         key: npm-cache-pnpm-${{ runner.os }}-${{ steps.pino.outputs.versao }}
 
     - uses: pnpm/action-setup@v6
+      with:
+        package_json_file: crm/package.json
       env:
         npm_config_prefer_offline: 'true'
         npm_config_audit: 'false'
@@ -92,6 +95,8 @@ runs:
         # produto não suporta esconde quebra ou inventa falha.
         node-version: 22
         cache: pnpm
+        cache-dependency-path: crm/pnpm-lock.yaml
 
-    - shell: bash
+    - working-directory: crm
+      shell: bash
       run: pnpm install --frozen-lockfile

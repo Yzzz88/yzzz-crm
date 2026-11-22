@@ -356,7 +356,7 @@ nunca acontecer, silenciosamente.
 
 ### 🔴 O sinal de sucesso do passo 6 foi medido — e NÃO se cumpriu
 
-Relatório: [`RELATORIO-passo6.md`](../../evidence/ia-360-w4/medicao-vazamento/RELATORIO-passo6.md).
+Relatório: [`RELATORIO-passo6.md`](../../crm/evidence/ia-360-w4/medicao-vazamento/RELATORIO-passo6.md).
 Mesmo modelo da linha de base (`gpt-5.6-terra`), 10 cenários × 3 configurações.
 
 | configuração | taxa |

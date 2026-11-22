@@ -77,12 +77,12 @@ Mission 规划核对显式目标，覆盖 `lead_id` 和标签工具的 `target_k
 | 领域             | 入口                                                                                                                                                                                                                                            |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 审计与初始设计   | [#31 审计](../audits/ontology-31/README.md)、[架构模型](../architecture/ontology-lite.architecture.json)                                                                                                                                        |
-| 目录与版本       | [contract.ts](../../lib/ontology/contract.ts)、[catalog-v1.ts](../../lib/ontology/catalog-v1.ts)、[versions.ts](../../lib/ontology/versions.ts)、[1.0.0 快照](../audits/ontology-32/snapshot-v1.json)                                           |
-| 规划与查询       | [query-plan.ts](../../lib/ontology/query-plan.ts)、[read-plan-internal.ts](../../lib/ontology/read-plan-internal.ts)、`execute-*-read-plan.ts`                                                                                                  |
-| MCP 工具         | [ontology.ts](../../lib/mcp/tools/ontology.ts)、[工具目录](../../lib/mcp/tools/catalogo/ontology.ts)                                                                                                                                            |
-| Pi 首次／恢复    | [workbench-start-job.ts](../../lib/ai/agents/workbench-start-job.ts)、[run-resumed-workbench-turn.ts](../../lib/ai/agents/run-resumed-workbench-turn.ts)                                                                                        |
-| 证据与事件       | [workbench-ontology-observation.ts](../../lib/ai/agents/workbench-ontology-observation.ts)、[workbench-events.ts](../../lib/ai/agents/workbench-events.ts)、[OntologyEvidence.tsx](../../app/app/ai/workbench/_components/OntologyEvidence.tsx) |
-| Mission 与转人工 | [mission-semantics.ts](../../lib/ontology/mission-semantics.ts)、[handoff.ts](../../lib/mcp/tools/handoff.ts)、[Mission 架构](../architecture/mission-state.md)                                                                                 |
+| 目录与版本       | [contract.ts](../../crm/lib/ontology/contract.ts)、[catalog-v1.ts](../../crm/lib/ontology/catalog-v1.ts)、[versions.ts](../../crm/lib/ontology/versions.ts)、[1.0.0 快照](../../crm/lib/ontology/snapshot-v1.json)                                           |
+| 规划与查询       | [query-plan.ts](../../crm/lib/ontology/query-plan.ts)、[read-plan-internal.ts](../../crm/lib/ontology/read-plan-internal.ts)、`execute-*-read-plan.ts`                                                                                                  |
+| MCP 工具         | [ontology.ts](../../crm/lib/mcp/tools/ontology.ts)、[工具目录](../../crm/lib/mcp/tools/catalogo/ontology.ts)                                                                                                                                            |
+| Pi 首次／恢复    | [workbench-start-job.ts](../../crm/lib/ai/agents/workbench-start-job.ts)、[run-resumed-workbench-turn.ts](../../crm/lib/ai/agents/run-resumed-workbench-turn.ts)                                                                                        |
+| 证据与事件       | [workbench-ontology-observation.ts](../../crm/lib/ai/agents/workbench-ontology-observation.ts)、[workbench-events.ts](../../crm/lib/ai/agents/workbench-events.ts)、[OntologyEvidence.tsx](../../crm/app/app/ai/workbench/_components/OntologyEvidence.tsx) |
+| Mission 与转人工 | [mission-semantics.ts](../../crm/lib/ontology/mission-semantics.ts)、[handoff.ts](../../crm/lib/mcp/tools/handoff.ts)、[Mission 架构](../architecture/mission-state.md)                                                                                 |
 | 评估和复现       | [#36 协议](../audits/ontology-36/README.md)、[最终验证记录](../audits/ontology-36/verification.md)、[首轮结果](../audits/ontology-36/results-b63/README.md)                                                                                     |
 
 `docs/audits/ontology-33/README.md` 和 `ontology-34/README.md` 保留了阶段性描述。范围、角色引导及验收状态以当前代码和 #36 最终验证记录为准。
@@ -97,7 +97,7 @@ Mission 规划核对显式目标，覆盖 `lead_id` 和标签工具的 `target_k
 
 迁移已同步到 `supabase/baseline.sql` 和 `supabase/migrations/MANIFEST.md`。新增 RPC 签名已通过 Supabase CLI 生成后纳入 `lib/database.types.ts`。已应用迁移的后续修正继续使用新迁移。
 
-新安装使用仓库现有 baseline 流程。`pnpm db:migrate` 用 `SUPABASE_DB_ADMIN_URL` 执行 schema 操作，该变量缺省时回退到 `SUPABASE_DB_URL`，随后在真实应用连接上检查角色可用性。安装器和更新器也会核对实际应用连接，并在需要时由管理连接授予普通成员资格。相关入口为 [db-migrate.sh](../../scripts/db-migrate.sh)、[安装公共函数](../../hostgator-setup-kit/_common.sh) 和 [角色检查 SQL](../../supabase/ontology-role-check.sql)。
+新安装使用仓库现有 baseline 流程。`pnpm db:migrate` 用 `SUPABASE_DB_ADMIN_URL` 执行 schema 操作，该变量缺省时回退到 `SUPABASE_DB_URL`，随后在真实应用连接上检查角色可用性。安装器和更新器也会核对实际应用连接，并在需要时由管理连接授予普通成员资格。相关入口为 [db-migrate.sh](../../crm/scripts/db-migrate.sh)、[安装公共函数](../../crm/hostgator-setup-kit/_common.sh) 和 [角色检查 SQL](../../crm/supabase/ontology-role-check.sql)。
 
 PG17 的 `MEMBER=true` 可能仍为 `SET=false`。已有 SET 能力时跳过冗余 GRANT，否则执行者需要正确的 ADMIN OPTION 或现有管理连接完成授权。新角色创建者的自动 ADMIN 成员关系也要经过实际 SET 检查。
 

@@ -162,10 +162,10 @@ as rodadas. **Não afirmo suíte 100% verde nesta máquina**; afirmo que o verme
 é de carga e não desta wave, e que o CI (máquina dedicada) é quem dá a palavra.
 
 Evidência visual versionada em `evidence/ia-360-w1/`:
-![capacidades por jornada](../../evidence/ia-360-w1/w1-capacidades-por-jornada.png)
-![pacote ligado sem o envio](../../evidence/ia-360-w1/w1-pacote-ligado-sem-envio.png)
-![modo avançado](../../evidence/ia-360-w1/w1-modo-avancado.png)
-![uso das capacidades](../../evidence/ia-360-w1/w1-uso-das-capacidades.png)
+![capacidades por jornada](../../crm/evidence/ia-360-w1/w1-capacidades-por-jornada.png)
+![pacote ligado sem o envio](../../crm/evidence/ia-360-w1/w1-pacote-ligado-sem-envio.png)
+![modo avançado](../../crm/evidence/ia-360-w1/w1-modo-avancado.png)
+![uso das capacidades](../../crm/evidence/ia-360-w1/w1-uso-das-capacidades.png)
 
 #### Sabotagem (verde de primeira não prova nada)
 

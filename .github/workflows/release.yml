@@ -33,6 +33,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    defaults:
+      run:
+        working-directory: crm
     steps:
       - uses: actions/create-github-app-token@v3
         id: token
@@ -95,6 +98,9 @@ jobs:
       # sem esta linha a resposta é 403 e a guarda recusaria corte legítimo.
       # Leitura só — quem escreve continua sendo o token do App.
       pull-requests: read
+    defaults:
+      run:
+        working-directory: crm
     steps:
       - uses: actions/create-github-app-token@v3
         id: token
@@ -298,7 +304,7 @@ jobs:
             # motivo: renomear fragmento não é consumir fragmento.
             git diff --find-renames --diff-filter=D --name-only HEAD^ HEAD -- .changes/ > /tmp/removidos.txt || true
             for f in $(git ls-tree -r --name-only HEAD -- .changes/ | grep '\.md$' || true); do
-              if git show "HEAD:${f}" | head -20 | grep -q '^impacto:[[:space:]]*exige_acao'; then
+              if git show "HEAD:./${f}" | head -20 | grep -q '^impacto:[[:space:]]*exige_acao'; then
                 echo "${f}"
               fi
             done

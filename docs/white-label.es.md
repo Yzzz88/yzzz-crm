@@ -191,7 +191,7 @@ El `reset-mfa.sh` es el que más vas a usar: la verificación en dos pasos es ob
 
 **4 GB de RAM recomendados** (la stack levanta con 2 GB, pero opera al límite — el WAHA usa ~150 MB por sesión de WhatsApp), puertos 80 y 443, Docker Compose v2 y un dominio con registro A apuntando a la IP. La VPS no compila nada — baja una imagen lista. El certificado HTTPS se emite automáticamente en el primer acceso.
 
-Guía completa de instalación: [`hostgator-setup-kit/README.md`](../hostgator-setup-kit/README.md).
+Guía completa de instalación: [`hostgator-setup-kit/README.md`](../crm/hostgator-setup-kit/README.md).
 
 ---
 

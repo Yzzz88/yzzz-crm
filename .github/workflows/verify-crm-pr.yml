@@ -56,6 +56,9 @@ jobs:
       NODE_OPTIONS: --max-old-space-size=4096
       VERIFY_CRM_EVIDENCE_ROOT: /tmp/verify-crm-evidence
       VERIFY_CRM_ARTIFACT_ROOT: /tmp/verify-crm-artifacts
+    defaults:
+      run:
+        working-directory: crm
     steps:
       - uses: actions/checkout@v7
 
@@ -72,19 +75,19 @@ jobs:
           set -euo pipefail
           git fetch --no-tags origin "${{ github.event.repository.default_branch }}"
           ref="origin/${{ github.event.repository.default_branch }}"
-          if ! git cat-file -e "${ref}:.cursor/skills/verify-crm/scripts/control-crm"; then
+          if ! git cat-file -e "${ref}:crm/.cursor/skills/verify-crm/scripts/control-crm"; then
             echo "blocked: default branch has no control-crm; refusing to run this pull request's copy with OPENCODE_API_KEY"
             exit 2
           fi
           rm -rf /tmp/verify-crm-trusted
           mkdir -p /tmp/verify-crm-trusted
-          git archive "$ref" .cursor/skills/verify-crm scripts/verify-crm | tar -x -C /tmp/verify-crm-trusted
-          ln -s "$GITHUB_WORKSPACE/node_modules" /tmp/verify-crm-trusted/node_modules
+          git -C .. archive "${ref}:crm" .cursor/skills/verify-crm scripts/verify-crm | tar -x -C /tmp/verify-crm-trusted
+          ln -s "$GITHUB_WORKSPACE/crm/node_modules" /tmp/verify-crm-trusted/node_modules
           chmod +x /tmp/verify-crm-trusted/.cursor/skills/verify-crm/scripts/control-crm
           # O script confiável mora em /tmp. Sem este elo, o Node resolve
           # `pg` e `playwright` a partir de /tmp e não acha o node_modules
           # do checkout.
-          ln -sfn "${GITHUB_WORKSPACE}/node_modules" /tmp/verify-crm-trusted/node_modules
+          ln -sfn "${GITHUB_WORKSPACE}/crm/node_modules" /tmp/verify-crm-trusted/node_modules
 
       - name: Carregar credenciais OpenCode
         if: steps.trusted.outcome == 'success'
@@ -129,7 +132,7 @@ jobs:
         id: launch
         if: steps.trusted.outcome == 'success'
         env:
-          VERIFY_CRM_ROOT: ${{ github.workspace }}
+          VERIFY_CRM_ROOT: ${{ github.workspace }}/crm
           # O `next build` desta etapa estoura o heap padrão (~2 GB) no
           # typecheck, com o mesmo OOM do PR de missão. `--max-old-space-size`
           # pode ir em NODE_OPTIONS; `--env-file` não pode (os workers recusam).
@@ -151,7 +154,7 @@ jobs:
       - name: Doctor antes da chave
         if: steps.trusted.outcome == 'success' && steps.launch.outcome == 'success'
         env:
-          VERIFY_CRM_ROOT: ${{ github.workspace }}
+          VERIFY_CRM_ROOT: ${{ github.workspace }}/crm
         run: |
           set +e
           /tmp/verify-crm-trusted/.cursor/skills/verify-crm/scripts/control-crm doctor
@@ -167,7 +170,7 @@ jobs:
       - name: Dirigir workbench-run
         if: steps.trusted.outcome == 'success' && steps.launch.outcome == 'success'
         env:
-          VERIFY_CRM_ROOT: ${{ github.workspace }}
+          VERIFY_CRM_ROOT: ${{ github.workspace }}/crm
         run: |
           set +e
           /tmp/verify-crm-trusted/.cursor/skills/verify-crm/scripts/control-crm drive workbench-run
@@ -185,7 +188,7 @@ jobs:
       - name: Abrir cada tela inalcançável uma vez
         if: always() && steps.trusted.outcome == 'success' && steps.launch.outcome == 'success'
         env:
-          VERIFY_CRM_ROOT: ${{ github.workspace }}
+          VERIFY_CRM_ROOT: ${{ github.workspace }}/crm
         run: /tmp/verify-crm-trusted/.cursor/skills/verify-crm/scripts/control-crm observe-unreachable
 
       - name: Publicar a evidência
@@ -203,5 +206,5 @@ jobs:
       - name: Limpar a instância
         if: always() && steps.trusted.outcome == 'success' && (steps.launch.outcome == 'success' || steps.launch.outcome == 'failure')
         env:
-          VERIFY_CRM_ROOT: ${{ github.workspace }}
+          VERIFY_CRM_ROOT: ${{ github.workspace }}/crm
         run: /tmp/verify-crm-trusted/.cursor/skills/verify-crm/scripts/control-crm cleanup || true

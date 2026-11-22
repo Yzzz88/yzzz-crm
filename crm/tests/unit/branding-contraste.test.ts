@@ -69,7 +69,7 @@ const FIXTURE = [
 describe("extrairRegua — os pares saem do globals.css, nunca de lista à mão", () => {
   it("acha os dois temas, a rampa do produto e os neutros", () => {
     expect(REGUA.rampaDoProduto).toHaveLength(11);
-    expect(REGUA.rampaDoProduto[6]).toBe("#1d1d1f");
+    expect(REGUA.rampaDoProduto[6]).toBe("#284fab");
     expect(REGUA.claro.neutros).toHaveLength(11);
     expect(REGUA.escuro.neutros[9]).toBe("#18181a");
     expect(REGUA.claro.base.map((b) => b.chave)).toEqual([
@@ -130,9 +130,9 @@ describe("extrairRegua — os pares saem do globals.css, nunca de lista à mão"
     const razao = (papel: string, superficie: string) =>
       pares.find((p) => p.papel === papel && p.superficie === superficie)?.razao ?? 0;
 
-    expect(razao("--color-accent", "--color-bg")).toBeCloseTo(15.84, 2);
-    expect(razao(":focus-visible/outline", "--color-bg")).toBeCloseTo(4.77, 2);
-    expect(razao(":focus-visible/outline", "--color-surface-elevated")).toBeCloseTo(4.53, 2);
+    expect(razao("--color-accent", "--color-bg")).toBeCloseTo(7.07, 2);
+    expect(razao(":focus-visible/outline", "--color-bg")).toBeCloseTo(3.99, 2);
+    expect(razao(":focus-visible/outline", "--color-surface-elevated")).toBeCloseTo(3.78, 2);
   });
 
   it("a paleta neutra inteira, como está no CSS, cabe nos pisos", () => {
@@ -338,8 +338,8 @@ describe("reconciliação — quem se move são as NOSSAS semânticas", () => {
   });
 
   it("devolve sinal — e não distorção — quando não há rotação que resolva", () => {
-    const result = reconciliarSemanticas(REGUA.rampaDoProduto[4], REGUA.escuro.semanticas);
-    // A neutral default deliberately removes chromatic distinction. When hue
+    const result = reconciliarSemanticas("#a1a1aa", REGUA.escuro.semanticas);
+    // A neutral fixture deliberately removes chromatic distinction. When hue
     // rotation cannot separate info from the dark action fill, the diagnostic
     // remains visible and the semantic color is preserved, never silently distorted.
     expect(result.semSaida.map((item) => item.nome)).toEqual(["info"]);
@@ -390,7 +390,7 @@ describe("reconciliação — quem se move são as NOSSAS semânticas", () => {
       }
     }
     // Guarda de vacuidade do run inteiro para a paleta e as sementes atuais.
-    expect(movimentosNoRun).toBe(12);
+    expect(movimentosNoRun).toBe(8);
   });
 });
 
@@ -410,17 +410,15 @@ describe("marca acromática — o accent do produto permanece", () => {
     }
   });
 
-  it("o fallback neutro mantém os pisos de texto, ação e foco nas superfícies pintadas", () => {
+  it("o fallback do produto mantém os pisos de texto, ação e foco nas superfícies pintadas", () => {
     const marca = derivarMarca("#808080", REGUA);
-    // Chroma is no longer the product's distinction: shape, labels and contrast
-    // identify controls. Custom chromatic brand derivation remains covered above.
     expect(marca.rampa).toEqual(REGUA.rampaDoProduto);
     for (const tema of [marca.claro, marca.escuro]) {
       expect(tema.pares.length).toBeGreaterThanOrEqual(18);
       expect(tema.pares.filter((pair) => !pair.passa)).toEqual([]);
       expect(tema.pares.some((pair) => pair.papel.includes("focus-visible"))).toBe(true);
     }
-    expect(hexParaOklch(REGUA.rampaDoProduto[6]).C).toBeLessThan(LIMIAR_ACROMATICO);
+    expect(hexParaOklch(REGUA.rampaDoProduto[6]).C).toBeGreaterThan(LIMIAR_ACROMATICO);
   });
 
   it("navy NÃO é acromática — o gatilho não decide no quarto decimal", () => {

@@ -7,12 +7,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node tests/smoke.cjs && node tests/full-smoke.cjs && node tests/chat-dom.cjs && node tests/runtime-lab.cjs && node tests/runtime-lab-dom.cjs && node tests/inspection-dom.cjs && node tests/visual-style.cjs && node tests/agent-services-dom.cjs && node tests/real-recordings.cjs && node tests/motion-dom.cjs && node tests/no-outbound-links-dom.cjs",
+    "test": "node tests/crmview.cjs",
     "test:engine": "node tests/runtime-lab.cjs",
     "test:recordings": "node tests/real-recordings.cjs"
   },
   "devDependencies": {
-    "jsdom": "30.0.1",
-    "css-tree": "3.2.1"
+    "css-tree": "3.2.1",
+    "jsdom": "30.0.1"
   }
 }

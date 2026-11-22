@@ -120,7 +120,7 @@ export function AdminSidebar({ userEmail, variant = "desktop" }: AdminSidebarPro
   return (
     <aside
       className={cn(
-        "flex flex-col border-r bg-card",
+        "crmview-sidebar flex flex-col border-r bg-card",
         isMobile ? "h-full w-full" : "hidden w-60 shrink-0 lg:flex",
       )}
     >

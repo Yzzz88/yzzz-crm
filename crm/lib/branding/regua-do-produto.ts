@@ -25,17 +25,17 @@ import type { Regua } from "./contraste";
 
 export const REGUA_DO_PRODUTO: Regua = {
   rampaDoProduto: [
-    "#f9fafb",
-    "#f1f2f4",
-    "#e5e7eb",
-    "#c8cbd0",
-    "#a1a1aa",
-    "#6e6e73",
-    "#1d1d1f",
-    "#111113",
-    "#0e0e10",
-    "#09090b",
-    "#050506",
+    "#f2f7fc",
+    "#e5f0fa",
+    "#cbdff5",
+    "#b8d7ff",
+    "#9cc6ff",
+    "#5379ca",
+    "#284fab",
+    "#001859",
+    "#001447",
+    "#001036",
+    "#000a25",
   ],
   claro: {
     nome: "claro",
@@ -199,7 +199,7 @@ export const REGUA_DO_PRODUTO: Regua = {
         chave: "--color-accent-soft",
         fonte: {
           tipo: "literal",
-          hex: "#a1a1aa",
+          hex: "#9cc6ff",
           alfa: 0.16,
         },
       },

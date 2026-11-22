@@ -119,7 +119,7 @@ export function SidebarContent({
     <>
       <div
         className={cn(
-          "flex h-14 items-center border-b px-4",
+          "flex h-[54px] items-center border-b px-4",
           collapsed ? "justify-center" : "justify-start",
         )}
       >
@@ -139,7 +139,7 @@ export function SidebarContent({
           // fica com uma moldura branca de sobra. Troca aceita: pior caso
           // "moldura desnecessária" é sempre melhor que pior caso "logo
           // invisível".
-          <div className="rounded-md dark:bg-white dark:px-2 dark:py-1 dark:shadow-sm">
+          <div className="rounded-md bg-white px-2 py-1 shadow-sm">
             {/* <img> em vez de next/image de propósito: a URL vem de quem hospeda
               (banco ou .env), e next/image exige allowlist de domínios fechada em
               build — a imagem pré-buildada rejeitaria o domínio do self-hoster.
@@ -378,8 +378,8 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
         //
         // `shrink-0` porque item de flex encolhe por padrão, e uma barra de 60
         // espremida para caber é o mesmo defeito por outro caminho.
-        "sticky top-0 z-30 flex h-screen shrink-0 flex-col border-r bg-sidebar transition-[width] duration-200",
-        collapsed ? "w-16" : "w-60",
+        "crmview-sidebar sticky top-0 z-30 flex h-screen shrink-0 flex-col border-r bg-sidebar transition-[width] duration-200",
+        collapsed ? "w-16" : "w-[244px]",
       )}
     >
       <SidebarContent collapsed={collapsed} />

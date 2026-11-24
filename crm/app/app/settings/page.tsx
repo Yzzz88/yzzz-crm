@@ -1,10 +1,14 @@
+import { loadAuthUser } from "@/lib/auth/server";
 import type { Metadata } from "next";
 import { NavHub } from "@/components/shell/NavHub";
 import { requireAuth, resolveActiveOrg } from "@/lib/auth/server";
 import { traduzir } from "@/lib/i18n/dicionario";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Configurações" };
+export async function generateMetadata(): Promise<Metadata> {
+  const user = await loadAuthUser();
+  return { title: user?.idioma === "zh-CN" ? "工作区设置" : "Configurações" };
+}
 
 /**
  * Hub de Organização.

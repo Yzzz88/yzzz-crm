@@ -473,6 +473,15 @@ export const NAV_CATALOG = [
     minRole: "manager",
   },
   {
+    href: "/app/ai/evals",
+    label: "本体论与评测基准",
+    description: "查看业务本体目录与指标定义，在工作台核对运行结果。",
+    icon: "ScalesSimple",
+    group: "ia",
+    section: "Dar contexto ao agente",
+    minRole: "manager",
+  },
+  {
     href: "/app/ai/skills",
     label: "Skills",
     description: "As ações que o agente pode executar sozinho durante o atendimento.",

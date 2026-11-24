@@ -154,7 +154,7 @@ async function ensureDraftVersion(
   const { data: latest, error: readError } = await admin
     .from("ai_agent_versions")
     .select(
-      "id, version_number, status, system_prompt, tool_ids, knowledge_source_ids, max_steps, token_budget, cost_budget_cents",
+      "id, version_number, status, provider, model, system_prompt, tool_ids, knowledge_source_ids, max_steps, token_budget, cost_budget_cents",
     )
     .eq("organization_id", organizationId)
     .eq("agent_id", agentId)
@@ -170,6 +170,8 @@ async function ensureDraftVersion(
       ? knowledgeSourceIds
       : [];
     if (
+      latest.provider !== provider ||
+      latest.model !== model ||
       latest.system_prompt !== definition.systemPrompt ||
       JSON.stringify(latest.tool_ids ?? []) !== JSON.stringify(definition.toolIds) ||
       latest.max_steps !== definition.defaultBudget.maxSteps ||

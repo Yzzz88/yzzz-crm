@@ -7,6 +7,8 @@ import { describeAction, describeOutcome } from "@/lib/ontology/mission-semantic
 import { parseMissionAcceptanceContract } from "@/lib/ai/evals/mission-acceptance-contract";
 import { executeRuntimeReadPlan } from "@/lib/ontology/execute-runtime-read-plan";
 
+import { nvidiaEnabled, nvidiaQuestion, queryNvidiaOpenOpportunities } from "@/lib/ontology/nvidia-open-opportunities";
+
 const question = { question: z.string().min(1).max(2000) };
 const common = {
   category: "read" as const,
@@ -68,7 +70,7 @@ export const ontologyQuery: McpToolDefinition<typeof queryShape> = {
   ...common,
   name: "ontology_query",
   description:
-    "Consulta somente modelos revisados. Para lacuna de atividades, use apenas critérios fornecidos explicitamente pelo usuário, rotule como hipótese e nunca como definição certificada; se faltarem, peça esclarecimento. Em degradação use as ferramentas de leitura existentes e informe a limitação. Não aceita SQL, organização ou escopo.",
+    "NVIDIA Auto Ontology: para consultar o total de oportunidades abertas em CNY, passe exatamente a pergunta 当前人民币在途商机有几笔，合计多少元？. Consulta somente modelos revisados. Para lacuna de atividades, use apenas critérios fornecidos explicitamente pelo usuário, rotule como hipótese e nunca como definição certificada; se faltarem, peça esclarecimento. Em degradação use as ferramentas de leitura existentes e informe a limitação. Não aceita SQL, organização ou escopo.",
   inputSchema: queryShape,
   motivoDoVazio: (result) =>
     (result as { degraded?: boolean }).degraded
@@ -77,9 +79,13 @@ export const ontologyQuery: McpToolDefinition<typeof queryShape> = {
   handler: async (input, ctx: McpContext) => {
     try {
       if (Boolean(input.question) === Boolean(input.assumption)) return unavailable;
+      const useNvidia = input.question?.replace(/[？?]$/, "") === nvidiaQuestion.slice(0, -1);
+      if (useNvidia && (!ctx.ontologyRuntime?.workbenchRunId || ctx.ontologyRuntime.pipelineIds !== null || !nvidiaEnabled(ctx.organizationId))) {
+        return unavailable;
+      }
       const plan = input.assumption
         ? planExplicitActivityGap(input.assumption)
-        : planQuery(input.question!);
+        : planQuery(useNvidia ? "liste oportunidades abertas" : input.question!);
       if (!plan)
         return {
           kind: "ontology_observation",
@@ -105,6 +111,19 @@ export const ontologyQuery: McpToolDefinition<typeof queryShape> = {
       const result = ctx.ontologyRuntime
         ? await executeRuntimeReadPlan(plan, ctx, ctx.ontologyRuntime, ctx.ontologyRuntime.signal)
         : await executeMcpReadPlan(plan, ctx, ctx.signal);
+      if (useNvidia) {
+        if (result.receipt.partial) return unavailable;
+        const visible = result.rows.filter(row => row.currency === "CNY");
+        const verified = await queryNvidiaOpenOpportunities(ctx.organizationId, {
+          opportunity_count: visible.length,
+          total_cents: visible.reduce((sum, row) => sum + Number(row.value_cents ?? 0), 0),
+        }, ctx.ontologyRuntime?.signal);
+        return {
+          kind: "ontology_observation", status: "full", degraded: false,
+          rows: visible, summary: verified,
+          receipt: { ...result.receipt, provider: verified.provider, conversationId: verified.conversationId, sourceDatabase: verified.database },
+        };
+      }
       return {
         kind: "ontology_observation",
         status: result.receipt.partial ? "partial" : "full",

@@ -42,23 +42,27 @@ export function HomeDashboard({ data, displayName, workspaceName }: {
   const today = new Intl.DateTimeFormat("zh-CN", { dateStyle: "full" }).format(new Date());
   const maxStage = Math.max(1, ...data.stages.map((stage) => stage.count));
   const stats = [
-    { label: "客户总数", value: data.contactCount.toLocaleString("zh-CN"), detail: "组织内有效联系人", Icon: Users },
-    { label: "进行中商机", value: data.activeLeadCount.toLocaleString("zh-CN"), detail: "所有销售漏斗", Icon: ArrowSquareOut },
-    { label: "待处理任务", value: data.openTaskCount.toLocaleString("zh-CN"), detail: "尚未完成", Icon: CalendarBlank },
-    { label: "在途商机金额", value: money(data.activeLeadValueCents), detail: "按当前开放商机汇总", Icon: CurrencyDollar },
+    { label: "进行中商机总额", value: money(data.activeLeadValueCents), detail: `${data.activeLeadCount} 笔活跃商机`, Icon: CurrencyDollar },
+    { label: "收件箱未读消息", value: data.unreadMessages.toLocaleString("zh-CN"), detail: "当前可见会话", Icon: ArrowSquareOut },
+    { label: "待处理跟进任务", value: data.openTaskCount.toLocaleString("zh-CN"), detail: "尚未完成", Icon: CalendarBlank },
+    { label: "待审核客户记忆", value: data.pendingMemories?.toLocaleString("zh-CN") ?? "—", detail: data.pendingMemories === null ? "当前不可查看" : "等待审核的记忆候选", Icon: Users },
   ];
 
   return (
     <div className="mx-auto w-full max-w-[1500px] space-y-6 px-1 py-2 sm:px-2 lg:space-y-7">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm text-muted-foreground">{today} · {workspaceName}</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">早上好，{displayName}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">今天一起推进客户关系，让 Agent 承担重复的 CRM 操作。</p>
+          <p className="text-sm text-muted-foreground">{today} · {workspaceName} · {displayName} · 客户总数 {data.contactCount}</p>
+          <h1 className="mt-1 text-xl font-semibold tracking-tight">工作台概览</h1>
+          <p className="mt-1 text-[13px] text-muted-foreground">汇总客户会话、商机进展、待办任务与 Agent 本体论/记忆治理状态。</p>
         </div>
+        <div className="flex flex-wrap gap-2">
+        <Link href="/app/inbox" className="rounded-md border bg-card px-3 py-2 text-sm">打开会话收件箱</Link>
+        <Link href="/app/ai/followups" className="rounded-md border bg-card px-3 py-2 text-sm">打开跟进流程</Link>
         <Link href="/app/ai/workbench" className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-[var(--color-accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-500)]">
           <Robot size={17} aria-hidden /> 进入 Agent 工作台 <ArrowRight size={16} aria-hidden />
         </Link>
+        </div>
       </header>
 
       <section aria-label="业务概览" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -73,7 +77,48 @@ export function HomeDashboard({ data, displayName, workspaceName }: {
         ))}
       </section>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.9fr)]">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className="rounded-lg border bg-card">
+          <div className="flex items-center justify-between border-b px-5 py-4">
+            <div><h2 className="font-semibold">最近待跟进任务</h2><p className="mt-1 text-xs text-muted-foreground">按截止时间优先处理 CRM 跟进</p></div>
+            <Link href="/app/tasks" className="text-sm text-accent hover:underline">全部任务 <ArrowRight size={14} className="ml-1 inline" aria-hidden /></Link>
+          </div>
+          {data.tasks.length ? (
+            <ul className="divide-y">
+              {data.tasks.map((task) => (
+                <li key={task.id} className="flex items-start gap-3 px-5 py-3.5">
+                  <span className="mt-0.5 text-accent"><ClockCountdown size={17} aria-hidden /></span>
+                  <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{task.title}</span><span className="mt-1 block text-xs text-muted-foreground">{dateLabel(task.dueDate)} · {task.status === "in_progress" ? "进行中" : "待处理"}</span></span>
+                  <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">{task.priority === "urgent" ? "紧急" : task.priority === "high" ? "高优先级" : "普通"}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="flex min-h-44 flex-col items-center justify-center px-5 text-center">
+              <CheckCircle size={24} className="text-success" aria-hidden />
+              <p className="mt-3 text-sm font-medium">当前没有到期任务</p>
+              <Link href="/app/tasks" className="mt-2 text-sm text-accent hover:underline">查看任务列表</Link>
+            </div>
+          )}
+        </section>
+        <section className="rounded-lg border bg-card p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-semibold">最新架构能力亮点</h2>
+            <Link href="/app/ai/evals" className="text-sm text-accent hover:underline">查看评测基准</Link>
+          </div>
+          <div className="space-y-3 text-sm">
+            <article className="rounded-lg border bg-muted/50 p-3">
+              <h3 className="font-medium">业务本体论语义层</h3>
+              <p className="mt-1 text-xs text-muted-foreground">查看 CRM 的业务实体、实体关系和指标定义。</p>
+            </article>
+            <article className="rounded-lg border bg-muted/50 p-3">
+              <h3 className="font-medium">客户记忆闭环</h3>
+              <p className="mt-1 text-xs text-muted-foreground">审核客户记忆候选，区分待审候选与已确认记忆。</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
         <section className="rounded-lg border bg-card">
           <div className="flex items-center justify-between border-b px-5 py-4">
             <div><h2 className="font-semibold">最近 Agent 活动</h2><p className="mt-1 text-xs text-muted-foreground">运行过程可在工作台完整回放</p></div>
@@ -101,30 +146,7 @@ export function HomeDashboard({ data, displayName, workspaceName }: {
           )}
         </section>
 
-        <section className="rounded-lg border bg-card">
-          <div className="flex items-center justify-between border-b px-5 py-4">
-            <div><h2 className="font-semibold">即将到期任务</h2><p className="mt-1 text-xs text-muted-foreground">按截止时间优先处理 CRM 跟进</p></div>
-            <Link href="/app/tasks" className="text-sm text-accent hover:underline">全部任务 <ArrowRight size={14} className="ml-1 inline" aria-hidden /></Link>
-          </div>
-          {data.tasks.length ? (
-            <ul className="divide-y">
-              {data.tasks.map((task) => (
-                <li key={task.id} className="flex items-start gap-3 px-5 py-3.5">
-                  <span className="mt-0.5 text-accent"><ClockCountdown size={17} aria-hidden /></span>
-                  <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{task.title}</span><span className="mt-1 block text-xs text-muted-foreground">{dateLabel(task.dueDate)} · {task.status === "in_progress" ? "进行中" : "待处理"}</span></span>
-                  <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">{task.priority === "urgent" ? "紧急" : task.priority === "high" ? "高优先级" : "普通"}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="flex min-h-44 flex-col items-center justify-center px-5 text-center">
-              <CheckCircle size={24} className="text-success" aria-hidden />
-              <p className="mt-3 text-sm font-medium">当前没有到期任务</p>
-              <Link href="/app/tasks" className="mt-2 text-sm text-accent hover:underline">查看任务列表</Link>
-            </div>
-          )}
-        </section>
-      </div>
+
 
       <section className="rounded-lg border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">

@@ -134,16 +134,11 @@ export function AppShell({
       >
         {chatFirst ? (
           <div className="shrink-0">
-            <TopBar />
+            <TopBar neutralAvatar={demoMode} />
           </div>
         ) : (
-          <TopBar />
+          <TopBar neutralAvatar={demoMode} />
         )}
-        {demoMode ? (
-          <div className="shrink-0 border-b border-accent/30 bg-accent-soft px-6 py-2 text-center text-xs text-foreground">
-            演示模式 · 当前使用演示账号和示例数据，所有修改仅用于本地体验
-          </div>
-        ) : null}
         {/*
           O RODAPÉ DESCONTA O QUE AS PEÇAS FIXAS OCUPAM (issue #1305).
 
@@ -159,6 +154,7 @@ export function AppShell({
             chatFirst ? "min-h-0 flex-1 overflow-hidden p-2 md:p-4" : "flex-1 overflow-auto p-6"
           }
           style={estiloDaReserva(ocupacaoDoRodape)}
+          data-merchant-content=""
           data-rodape-ocupado={ocupacaoDoRodape}
         >
           {children}

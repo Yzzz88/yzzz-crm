@@ -22,6 +22,8 @@ export type HomePipelineStage = {
 };
 
 export type HomeDashboardData = {
+  pendingMemories: number | null;
+  unreadMessages: number;
   contactCount: number;
   activeLeadCount: number;
   openTaskCount: number;

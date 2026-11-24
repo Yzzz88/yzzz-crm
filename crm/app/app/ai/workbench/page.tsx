@@ -4,6 +4,7 @@ import { roleAtLeast } from "@/lib/auth/types";
 import { ensureBuiltinAgents } from "@/lib/ai/agents/ensure-builtins";
 import { BUILTIN_AGENTS } from "@/lib/ai/agents/builtins";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { nvidiaEnabled, nvidiaQuestion } from "@/lib/ontology/nvidia-open-opportunities";
 import { AgentCrmWorkbench } from "./_components/AgentCrmWorkbench";
 
 export const dynamic = "force-dynamic";
@@ -85,7 +86,13 @@ export default async function AgentCrmWorkbenchPage({
             const definition = BUILTIN_AGENTS.find((item) => item.key === agent.builtin_key);
             return {
               ...agent,
-              scenarios: definition?.scenarios ?? [],
+              scenarios: nvidiaEnabled(org.orgId) && definition?.key === "crm_intelligence" && !initialLead
+                ? [...definition.scenarios, {
+                    title: "用 NVIDIA 查询在途商机",
+                    task: `使用 ontology_query，question 参数原样传入“${nvidiaQuestion}”。按核验后的 summary 回答笔数和人民币金额，附 conversationId。若未得到 NVIDIA 回执，请明确说明查询未通过。`,
+                    harnessFocus: "Auto Ontology 实时查询与 CRM 对账",
+                  }]
+                : definition?.scenarios ?? [],
               builtinKey: agent.builtin_key ?? "",
               knowledgePolicy: definition?.knowledgePolicy,
               evalProfile: definition?.evalProfile,

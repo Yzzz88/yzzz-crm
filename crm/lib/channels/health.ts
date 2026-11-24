@@ -1,3 +1,4 @@
+import { STOPPED_DEMO_SESSION } from "./demo-session";
 /**
  * A conexão caiu — e alguém precisa SABER.
  *
@@ -180,7 +181,7 @@ export async function listarConexoesCaidas(
 ): Promise<ConexaoCaida[]> {
   const { data } = await admin
     .from("channel_sessions")
-    .select("id, display_name, phone_number, status")
+    .select("id, display_name, phone_number, status, waha_session_name")
     .eq("organization_id", organizationId)
     .is("archived_at", null)
     // A faixa diz "nenhuma mensagem entra nem sai por esta conexão" e leva a
@@ -190,7 +191,7 @@ export async function listarConexoesCaidas(
     .in("provider", [...PROVIDERS_DE_MENSAGEM])
     .in("status", [...STATUS_QUE_AVISAM]);
 
-  return (data ?? []).map((s) => ({
+  return (data ?? []).filter(s => s.waha_session_name !== STOPPED_DEMO_SESSION).map((s) => ({
     id: s.id as string,
     apelido: (s.display_name as string | null) ?? (s.phone_number as string | null) ?? "sem nome",
     status: (s.status as string | null) ?? "",

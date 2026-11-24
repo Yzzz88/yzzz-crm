@@ -1054,3 +1054,11 @@
   background: #315cd5;
   color: white;
 }
+
+.crmview-sidebar nav { padding: 12px 10px; }
+.crmview-sidebar nav h2 button { padding: 4px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+.crmview-sidebar nav a { gap: 10px; padding-block: 5px; border-radius: 8px; }
+.crmview-sidebar nav a:not([aria-current="page"]) { color: #edf4ff; }
+.crmview-sidebar nav a:hover { background-color: #213e65; }
+.crmview-sidebar nav a[aria-current="page"]:hover { background-color: #315cd5; }
+[data-merchant-content] h1 { font-size: 20px; font-weight: 650; letter-spacing: -.02em; }

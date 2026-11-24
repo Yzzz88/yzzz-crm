@@ -4,11 +4,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 
 import { Sidebar } from "@/components/shell/Sidebar";
-import { CLASSES_DE_COR, LogotipoDoProduto, SimboloDoProduto } from "@/components/branding/MarcaDoProduto";
+import { LogotipoDoProduto, SimboloDoProduto } from "@/components/branding/MarcaDoProduto";
 import type { ActiveOrg, AuthUser } from "@/lib/auth/types";
 import { DEFAULT_APP_NAME, marcaEhADoProduto, type Branding } from "@/lib/branding";
 import { MarcaDaInstalacaoProvider } from "@/lib/branding/contexto";
-import { CORES_DA_MARCA } from "@/lib/branding/desenho";
+import { SIMBOLO } from "@/lib/branding/desenho";
 
 /**
  * A marca do PRODUTO aparece — e SÓ aparece — quando ninguém pôs a sua.
@@ -81,7 +81,7 @@ describe("o desenho na barra lateral", () => {
     // revendedor"; um <img> do produto aqui faria a spec medir a coisa errada.
     expect(document.querySelector("img")).toBeNull();
     // Nem o nome em texto: o logotipo já o escreve.
-    expect(screen.queryByText(DEFAULT_APP_NAME)).toBeNull();
+    expect(screen.getByText(DEFAULT_APP_NAME).closest("svg")).toBeTruthy();
   });
 
   it("recolhida, mostra só o símbolo — e não a inicial em texto", () => {
@@ -110,20 +110,10 @@ describe("o desenho na barra lateral", () => {
 });
 
 describe("as cores do desenho", () => {
-  it("as classes do componente cobrem exatamente a paleta declarada, nos dois temas", () => {
-    // O Tailwind só gera utilitário para hex LITERAL no fonte, então o
-    // componente repete os valores. Isto é o que impede os dois de divergirem.
-    const nasClasses = Object.values(CLASSES_DE_COR).join(" ").match(/#[0-9a-f]{6}/g) ?? [];
-    const naPaleta = [...Object.values(CORES_DA_MARCA.claro), ...Object.values(CORES_DA_MARCA.escuro)];
-    expect([...nasClasses].sort()).toEqual([...naPaleta].sort());
-  });
-
-  it("cada tema tem a sua classe: `dark:` no escuro, nada no claro", () => {
-    for (const [papel, classes] of Object.entries(CLASSES_DE_COR)) {
-      const chave = papel as keyof typeof CORES_DA_MARCA.claro;
-      expect(classes).toContain(`fill-[${CORES_DA_MARCA.claro[chave]}]`);
-      expect(classes).toContain(`dark:fill-[${CORES_DA_MARCA.escuro[chave]}]`);
-    }
+  it("renders the shared Y mark used by the browser icon", () => {
+    render(<SimboloDoProduto nome={DEFAULT_APP_NAME} />);
+    expect(document.querySelector("svg path")?.getAttribute("d")).toBe(SIMBOLO.d);
+    expect(document.querySelector("svg rect")?.getAttribute("fill")).toBe(SIMBOLO.background);
   });
 
   it("decorativo esconde do leitor de tela; sem isso, nomeia a marca", () => {

@@ -1,3 +1,4 @@
+import { loadAuthUser } from "@/lib/auth/server";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
@@ -9,7 +10,10 @@ import { traduzir } from "@/lib/i18n/dicionario";
 import { FunisClient, type FunilDaLista } from "./_client";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Funis" };
+export async function generateMetadata(): Promise<Metadata> {
+  const user = await loadAuthUser();
+  return { title: user?.idioma === "zh-CN" ? "销售漏斗" : "Funis" };
+}
 
 /**
  * A lista de funis — e o lugar onde eles se gerenciam.

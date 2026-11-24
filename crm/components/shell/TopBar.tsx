@@ -5,7 +5,7 @@ import { TenantSwitcher } from "./TenantSwitcher";
 import { UserMenu } from "./UserMenu";
 import { SearchTrigger } from "./SearchTrigger";
 
-export function TopBar() {
+export function TopBar({ neutralAvatar = false }: { neutralAvatar?: boolean } = {}) {
   return (
     <header className="sticky top-0 z-20 flex h-[54px] items-center justify-between gap-2 border-b bg-surface px-3 md:gap-4 md:px-[18px]">
       <div className="flex min-w-0 items-center gap-2">
@@ -17,7 +17,7 @@ export function TopBar() {
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <AlertsBell />
-        <UserMenu />
+        <UserMenu neutralAvatar={neutralAvatar} />
       </div>
     </header>
   );

@@ -327,9 +327,9 @@ async function ensureBoard(
 }
 
 /** 幂等地准备本地演示账号、工作区和 CRM 数据。 */
-export async function ensureDemoData(): Promise<{ userId: string; orgId: string }> {
+export async function ensureDemoData(signedInDemoUserId?: string): Promise<{ userId: string; orgId: string }> {
   const admin = createAdminClient();
-  const userId = await ensureUser(admin);
+  const userId = signedInDemoUserId ?? await ensureUser(admin);
   const orgId = await ensureOrganization(admin, userId);
   await ensureBoard(admin, orgId, userId);
   await ensureBuiltinAgents(orgId);

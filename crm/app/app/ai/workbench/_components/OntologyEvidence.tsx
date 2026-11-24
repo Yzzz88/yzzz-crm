@@ -72,6 +72,12 @@ export function OntologyEvidence({ entries }: { entries: Entry[] }) {
                       {show(receipt.rowLimit)} 条
                     </dd>
                   </div>
+                  {receipt.provider === "NVIDIA Auto Ontology" && (
+                    <div>
+                      <dt className="inline font-medium">NVIDIA Auto Ontology 会话号 </dt>
+                      <dd className="inline font-mono">{show(receipt.conversationId)}</dd>
+                    </div>
+                  )}
                   {receipt.caveat != null && (
                     <div>
                       <dt className="inline font-medium">数据缺口：</dt>

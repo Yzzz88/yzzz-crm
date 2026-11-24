@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { getRequestPool } from "@/lib/agent-engine/db/request-pool";
 import type { HomeAgentRun, HomeDashboardData, HomePipelineStage, HomeTask } from "./types";
 
 const PAGE_SIZE = 1000;
@@ -24,9 +25,39 @@ async function readAllOpenLeads(orgId: string): Promise<LeadRow[]> {
   }
 }
 
-export async function readHomeDashboard(orgId: string, canSeeAgentRuns: boolean): Promise<HomeDashboardData> {
+async function readUnreadMessages(orgId: string): Promise<number> {
   const supabase = await createClient();
-  const [contacts, tasksCount, tasksResult, pipelineResult, leads] = await Promise.all([
+  let total = 0;
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await supabase.from("conversations")
+      .select("unread_count_for_assignee")
+      .eq("organization_id", orgId)
+      .gt("unread_count_for_assignee", 0)
+      .order("id")
+      .range(offset, offset + PAGE_SIZE - 1);
+    if (error) throw error;
+    for (const row of data ?? []) total += row.unread_count_for_assignee;
+    if (!data || data.length < PAGE_SIZE) return total;
+  }
+}
+
+async function pendingMemoryCount(orgId: string, userId: string): Promise<number | null> {
+  if (!process.env.SUPABASE_DB_URL) return null;
+  const result = await getRequestPool().query<{ total: number }>(
+    `select (select count(*)::int from ai_customer_memory_candidates m
+             join contacts c on c.organization_id=m.organization_id and c.id=m.contact_id
+             where m.organization_id=$1 and m.status='pending' and m.deleted_at is null
+               and not c.is_anonymized and c.is_merged_into is null) as total
+     from user_organizations u where u.organization_id=$1 and u.user_id=$2
+       and u.role in ('manager','admin') and u.accepted_at is not null and u.revoked_at is null`,
+    [orgId, userId],
+  );
+  return result.rows[0]?.total ?? null;
+}
+
+export async function readHomeDashboard(orgId: string, canSeeAgentRuns: boolean, userId: string): Promise<HomeDashboardData> {
+  const supabase = await createClient();
+  const [contacts, tasksCount, tasksResult, pipelineResult, leads, unreadMessages, pendingMemories] = await Promise.all([
     supabase
       .from("contacts")
       .select("id", { count: "exact", head: true })
@@ -54,6 +85,8 @@ export async function readHomeDashboard(orgId: string, canSeeAgentRuns: boolean)
       .limit(1)
       .maybeSingle(),
     readAllOpenLeads(orgId),
+    readUnreadMessages(orgId),
+    canSeeAgentRuns ? pendingMemoryCount(orgId, userId).catch(() => null) : null,
   ]);
 
   if (contacts.error) throw new Error(`无法读取客户总数：${contacts.error.message}`);
@@ -127,6 +160,8 @@ export async function readHomeDashboard(orgId: string, canSeeAgentRuns: boolean)
   }
 
   return {
+    unreadMessages,
+    pendingMemories,
     contactCount: contacts.count ?? 0,
     activeLeadCount: leads.length,
     openTaskCount: tasksCount.count ?? 0,

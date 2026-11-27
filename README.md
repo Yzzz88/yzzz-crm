@@ -1,8 +1,8 @@
 # Pi Native CRM
 
-当前版本维护者：yzzz · 更新于 2026-11-22
+当前版本维护者：yzzz · README 更新于 2026-11-27
 
-以真实 CRM 为状态空间的 Agent 原生工作台。
+接入 NVIDIA Auto Ontology 的 Agent 原生 CRM 工作台，支持用自然语言查询人民币在途商机，并按当前用户的 CRM 可见范围核验结果。
 
 让 Agent 读取客户与商机，消费知识和记忆，调用工具推进业务；让人看清它做了什么、依据什么，以及 CRM 发生了哪些变化。
 
@@ -11,6 +11,18 @@
 [架构说明](docs/architecture/README.md) · [服务接入](docs/integrations/agent-services.md) · [开发配置](docs/SETUP.md) · [验证记录](docs/testing/system-acceptance-fixes-2026-10-03.md)
 
 > CRM 保存业务事实，Pi 驱动 Agent 行动，Harness 管理执行边界。
+
+## NVIDIA Auto Ontology 接入
+
+[NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology) 从数据源元数据构建业务语义，帮助 Agent 将业务问题映射到数据表和指标。Pi Native CRM 通过其对话 API 接入只读商机分析。当前支持固定问题「当前人民币在途商机有几笔，合计多少元？」。
+
+1. 在已配置组织的 Agent 工作台中，选择 **CRM 情报员 → 用 NVIDIA 查询在途商机**。该场景从工作台直接发起，使用当前用户的 CRM 读取权限，不指定单条商机或销售管道。
+2. `ontology_query` 向 Auto Ontology 发送问题，由其生成 SQL 并查询配置好的演示分析库。CRM 独立计算当前用户可见的人民币在途商机笔数和金额。
+3. 只有两项汇总都一致且上游返回完整结果，工具才返回已核验的汇总，并附上来源和 `conversationId`。查询失败或对账不一致时，工具会标记该查询不可用。
+
+**演示记录**：工作台曾在演示数据上返回 **4 笔，合计 96,900 元人民币**。该金额对应当次运行可见的数据范围。
+
+**接入配置**：在 CRM 服务端配置 `AUTO_ONTOLOGY_URL`、`AUTO_ONTOLOGY_API_TOKEN` 和 `AUTO_ONTOLOGY_ORG_ID`。Auto Ontology 实例需配置 `yzzz_crm_demo_analytics` 数据源，其 `public.open_cny_opportunities` 视图提供人民币在途商机，每行一笔，金额字段 `value_cents` 以分计。[工作台入口](crm/app/app/ai/workbench/page.tsx) · [查询工具](crm/lib/mcp/tools/ontology.ts) · [API 适配器](crm/lib/ontology/nvidia-open-opportunities.ts) · [回执校验测试](crm/lib/ontology/nvidia-open-opportunities.test.ts)
 
 ## 我们的产品
 
@@ -98,6 +110,7 @@ CRM 产品层通过自有接口调用运行内核；Pi 类型封装在适配层�
 
 ## 灵活集成
 
+- **业务语义查询**：[NVIDIA Auto Ontology](#nvidia-auto-ontology-接入)，用于工作台的只读商机汇总与 CRM 对账。
 - **模型**：组织级真实凭据、默认模型绑定、固定模型版本，以及 OpenAI、Anthropic、Google 和兼容模型接口。
 - **Memory**：Mem0 客户记忆适配器，与 CRM 确认事实、同步队列和生命周期管理衔接。
 - **LLM Wiki**：WeKnora 知识检索与来源接口，与本地 RAG、组织知识权限衔接。

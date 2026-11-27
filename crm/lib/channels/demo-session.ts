@@ -2,6 +2,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { ARCHIVED_AT, queryTolerantToMissingArchived } from "./archived";
 
+export const STOPPED_DEMO_SESSION = "crm-workbench-demo-stopped";
+
 /**
  * Ensure an isolated, stopped channel row for CRM demo conversations.
  *
@@ -15,13 +17,12 @@ export async function ensureStoppedDemoChannelSession(
   userId: string,
 ): Promise<string> {
   const displayName = "演示会话（已停止，不连接外部渠道）";
-  const sessionRef = "crm-workbench-demo-stopped";
   const base = () =>
     admin
       .from("channel_sessions")
       .select("id")
       .eq("organization_id", organizationId)
-      .eq("waha_session_name", sessionRef);
+      .eq("waha_session_name", STOPPED_DEMO_SESSION);
   const {
     data: existing,
     error: readError,
@@ -48,7 +49,7 @@ export async function ensureStoppedDemoChannelSession(
     .from("channel_sessions")
     .insert({
       organization_id: organizationId,
-      waha_session_name: sessionRef,
+      waha_session_name: STOPPED_DEMO_SESSION,
       display_name: displayName,
       webhook_secret_encrypted: "\\x00",
       status: "STOPPED",

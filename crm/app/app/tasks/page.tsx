@@ -1,3 +1,4 @@
+import { loadAuthUser } from "@/lib/auth/server";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
@@ -7,7 +8,10 @@ import { ROLE_RANK } from "@/lib/auth/types";
 import { TarefasClient } from "./_components/TarefasClient";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Tarefas" };
+export async function generateMetadata(): Promise<Metadata> {
+  const user = await loadAuthUser();
+  return { title: user?.idioma === "zh-CN" ? "跟进任务" : "Tarefas" };
+}
 
 /**
  * TAREFAS — "ligar de volta na terça", num lugar que não é a memória de ninguém.

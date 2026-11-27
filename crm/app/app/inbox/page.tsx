@@ -6,7 +6,10 @@ import { InboxLayout } from "@/components/inbox/InboxLayout";
 import { traduzir } from "@/lib/i18n/dicionario";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Inbox" };
+export async function generateMetadata(): Promise<Metadata> {
+  const user = await loadAuthUser();
+  return { title: user?.idioma === "zh-CN" ? "会话收件箱" : "Inbox" };
+}
 
 export default async function InboxPage({
   searchParams,

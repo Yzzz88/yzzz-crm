@@ -1,3 +1,4 @@
+import { loadAuthUser } from "@/lib/auth/server";
 import type { Metadata } from "next";
 import { requireAuth, resolveActiveOrg } from "@/lib/auth/server";
 import { traduzir } from "@/lib/i18n/dicionario";
@@ -6,7 +7,10 @@ import { ROLE_RANK } from "@/lib/auth/types";
 import { MetricsClient } from "./_components/MetricsClient";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Desempenho" };
+export async function generateMetadata(): Promise<Metadata> {
+  const user = await loadAuthUser();
+  return { title: user?.idioma === "zh-CN" ? "指标分析" : "Desempenho" };
+}
 
 export default async function MetricsPage() {
   const user = await requireAuth();

@@ -14,8 +14,17 @@ export async function GET(request: Request) {
   const { data: current } = await supabase.auth.getUser();
   if (current.user) return NextResponse.redirect(new URL(next, url));
 
+  const credentials = { email: DEMO_EMAIL, password: DEMO_PASSWORD };
+  const first = await supabase.auth.signInWithPassword(credentials);
+  if (first.data.user) {
+    await ensureDemoData(first.data.user.id);
+    return NextResponse.redirect(new URL(next, url));
+  }
+  if (first.error?.code !== "invalid_credentials") {
+    return NextResponse.redirect(new URL(`/login?error=demo&next=${encodeURIComponent(next)}`, url));
+  }
   await ensureDemoData();
-  const { error } = await supabase.auth.signInWithPassword({ email: DEMO_EMAIL, password: DEMO_PASSWORD });
+  const { error } = await supabase.auth.signInWithPassword(credentials);
   if (error) {
     return NextResponse.redirect(new URL(`/login?error=demo&next=${encodeURIComponent(next)}`, url));
   }

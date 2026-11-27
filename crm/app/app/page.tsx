@@ -13,7 +13,7 @@ export default async function AppHome() {
     return <section className="mx-auto max-w-3xl rounded-lg border bg-card p-8"><h1 className="text-2xl font-semibold">暂时没有可用的工作区</h1><p className="mt-2 text-sm text-muted-foreground">请联系组织管理员确认你的成员权限。</p></section>;
   }
 
-  const result = await readHomeDashboard(org.orgId, roleAtLeast(org.role, "manager"))
+  const result = await readHomeDashboard(org.orgId, roleAtLeast(org.role, "manager"), user.id)
     .then((data) => ({ data, failed: false as const }))
     .catch(() => ({ data: null, failed: true as const }));
   if (result.failed) {

@@ -12,7 +12,9 @@ import { VersionFooter } from "@/components/shell/VersionFooter";
 import { LogotipoDoProduto, SimboloDoProduto } from "@/components/branding/MarcaDoProduto";
 import { marcaEhADoProduto } from "@/lib/branding";
 import { useMarcaDaInstalacao } from "@/lib/branding/contexto";
-import { GRUPO_NO_RODAPE, sidebarGroups } from "@/lib/navigation/registry";
+import { GRUPO_NO_RODAPE, searchable, sidebarGroups } from "@/lib/navigation/registry";
+
+import { merchantSidebar } from "@/lib/navigation/merchant-sidebar";
 
 const CHAVE_GRUPOS_FECHADOS = "sidebar-grupos-fechados";
 
@@ -48,8 +50,9 @@ export function SidebarContent({
   );
   // Configurações sai da área que rola e vai para o rodapé fixo: medido em
   // 1280x768, ele caía fora da dobra mesmo em telas de 1080px.
-  const grupos = todos.filter((g) => g.group.id !== GRUPO_NO_RODAPE);
-  const rodape = todos.find((g) => g.group.id === GRUPO_NO_RODAPE)?.group.hub;
+  const chinese = user.idioma === "zh-CN";
+  const grupos = chinese ? merchantSidebar(searchable(user.is_platform_admin && !user.support, activeOrg?.role ?? null, activeOrg?.interface_settings), todos) : todos.filter((g) => g.group.id !== GRUPO_NO_RODAPE);
+  const rodape = !chinese && todos.find((g) => g.group.id === GRUPO_NO_RODAPE)?.group.hub;
 
   /**
    * Grupo fechado é preferência POR NAVEGADOR, não por conta: começa vazio (tudo
@@ -58,7 +61,7 @@ export function SidebarContent({
    * `localStorage` tiver algo salvo. Guardar o CONJUNTO DOS FECHADOS, e não dos
    * abertos, é o que faz "sem preferência salva" já significar "tudo aberto".
    */
-  const [gruposFechados, setGruposFechados] = useState<Set<string>>(() => new Set());
+  const [gruposFechados, setGruposFechados] = useState<Set<string>>(() => new Set(["更多功能"]));
   useEffect(() => {
     try {
       const salvo = window.localStorage.getItem(CHAVE_GRUPOS_FECHADOS);

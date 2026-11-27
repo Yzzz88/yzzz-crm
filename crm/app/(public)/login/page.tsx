@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { idiomaDoVisitante } from "@/lib/i18n/idiomaAnonimo";
 import { traduzir } from "@/lib/i18n/dicionario";
 
-export const metadata = { title: "Entrar" };
+export const metadata = { title: "登录" };
 
 export default async function LoginPage({
   searchParams,

@@ -1,3 +1,4 @@
+import { loadAuthUser } from "@/lib/auth/server";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
@@ -6,7 +7,10 @@ import { traduzir } from "@/lib/i18n/dicionario";
 import { RiskRadarList } from "./_components/RiskRadarList";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Radar" };
+export async function generateMetadata(): Promise<Metadata> {
+  const user = await loadAuthUser();
+  return { title: user?.idioma === "zh-CN" ? "风险雷达" : "Radar" };
+}
 
 export default async function RadarPage() {
   const user = await requireAuth();

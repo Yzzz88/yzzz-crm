@@ -15,7 +15,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { SeletorDeIdioma } from "@/components/shell/SeletorDeIdioma";
 import { useT } from "@/hooks/i18n/useT";
 import Link from "next/link";
-import { SignOut, ShieldCheck } from "@/lib/ui/icons";
+import { SignOut, ShieldCheck, UserCircle } from "@/lib/ui/icons";
 
 function initials(name: string | null, email: string): string {
   if (name && name.trim()) {
@@ -24,7 +24,7 @@ function initials(name: string | null, email: string): string {
   return email.slice(0, 2).toUpperCase();
 }
 
-export function UserMenu() {
+export function UserMenu({ neutralAvatar = false }: { neutralAvatar?: boolean } = {}) {
   const t = useT();
   const user = useUser();
   const { signOut } = useAuth();
@@ -39,7 +39,7 @@ export function UserMenu() {
           <Button variant="ghost" size="icon" className="rounded-full" aria-label={t("Menu do usuário")}>
             <Avatar className="h-8 w-8">
               {user.avatar_url && <AvatarImage src={user.avatar_url} alt="" />}
-              <AvatarFallback>{initials(user.full_name, user.email)}</AvatarFallback>
+              <AvatarFallback>{neutralAvatar ? <UserCircle size={20} aria-hidden /> : initials(user.full_name, user.email)}</AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
